@@ -4,11 +4,6 @@ services:
       context: .
       dockerfile: Dockerfile
     image: the-pet-api-dev
-    working_dir: /app
-    command:
-      - sh
-      - -c
-      - vp dev --host 0.0.0.0 --port 5173 --strictPort
     ports:
       - "5173:5173"
     env_file:
@@ -26,8 +21,8 @@ services:
           path: ./index.html
           target: /app/index.html
         - action: sync+restart
-          path: ./vite.config.ts
-          target: /app/vite.config.ts
+          path: ./vite.config.js
+          target: /app/vite.config.js
         - action: rebuild
           path: ./package.json
           target: /app

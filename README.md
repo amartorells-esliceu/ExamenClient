@@ -1,44 +1,52 @@
-# web-apis-exam
+# Races de gossos
 
-A web app to see breeds and images of [dogs](https://docs.thedogapi.com/docs/intro) or [cats](https://docs.thecatapi.com/docs/intro).
+SPA en JavaScript i Vite per consultar races i imatges de [The Dog API](https://docs.thedogapi.com/docs/intro).
 
-## Setup
+L'aplicació permet cercar races, ordenar-les de la A a la Z o a l'inrevés, triar quantes es mostren per pàgina i navegar entre pàgines.
 
-Get an API key at [TheDogAPI](https://www.thedogapi.com/signup) or [TheCatAPI](https://www.thecatapi.com/signup).
+## Configuració
 
-Put your API key in the [`.env`](.env):
+Instal·la les dependències:
 
 ```bash
-echo "VITE_API_KEY=your_api_key" > .env
+npm install
 ```
 
-Then you can import it in the client code with:
+Crea un fitxer `.env` a l'arrel del projecte amb la teva clau:
 
-```js
-console.log(import.meta.env.VITE_API_KEY);
+```env
+VITE_API_KEY=la_teva_clau
 ```
 
-## Developing
-
-Run the dev server:
+## Desenvolupament
 
 ```bash
 npm run dev
 ```
 
-Open http://localhost:5173 in your browser.
+Obre l'adreça que indiqui Vite, normalment http://localhost:5173.
 
-## Developing with Docker
+Per generar una versió de producció:
 
-Build the app image and run the dev server:
+```bash
+npm run build
+```
+
+## API i clau
+
+La llista es consulta a `/v1/breeds`; la cerca utilitza `/v1/breeds/search`. La clau s'envia amb la capçalera `x-api-key`.
+
+Les variables amb prefix `VITE_` s'inclouen al JavaScript que rep el navegador. La clau, per tant, no és secreta: no reutilitzis una clau sensible ni publiquis el fitxer `.env`. Per a producció, fes les peticions a l'API des d'un servidor intermediari.
+
+## Docker
+
+Amb Docker Compose:
 
 ```bash
 docker compose up
 ```
 
-Open http://localhost:5173 in your browser.
-
-Run the dev server and watch for changes (hot reload the app):
+Per activar la sincronització de canvis:
 
 ```bash
 docker compose watch
