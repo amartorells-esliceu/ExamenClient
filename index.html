@@ -7,7 +7,36 @@
     <title>the-pet-api</title>
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <div id="app">
+      <header>
+        <h1>Races de gossos</h1>
+      </header>
+      <main>
+        <section class="controls">
+          <input id="search" type="search" placeholder="Cerca una raça..." aria-label="Cerca una raça">
+          <label>Races per pàgina
+            <select id="limit">
+              <option value="10">10</option>
+              <option value="20">20</option>
+              <option value="50">50</option>
+            </select>
+          </label>
+          <label>Ordre
+            <select id="order">
+              <option value="ASC">A → Z</option>
+              <option value="DESC">Z → A</option>
+            </select>
+          </label>
+          <nav class="pagination" aria-label="Paginació">
+            <button id="previous" type="button">← Anterior</button>
+            <span id="page"></span>
+            <button id="next" type="button">Següent →</button>
+          </nav>
+        </section>
+        <p id="status" role="status"></p>
+        <section id="breeds" class="grid" aria-live="polite"></section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
